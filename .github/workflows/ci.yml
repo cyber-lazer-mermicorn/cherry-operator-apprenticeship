@@ -35,6 +35,10 @@ jobs:
     - name: Check learner workflow and source comparison arithmetic
       run: node --test tests/test_source_comparison.mjs
 
+    - name: Exercise real Chrome export and edit invalidation
+      if: matrix.python-version == '3.12'
+      run: python tests/browser_source_comparison.py
+
     - name: Generate proof receipt
       run: |
         python -c "
