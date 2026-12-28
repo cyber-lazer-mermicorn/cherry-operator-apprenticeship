@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Source comparison lab | Operator Apprenticeship</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#0b1324;color:#f1f5f9;font:1rem/1.55 system-ui,sans-serif}main{width:min(48rem,100%);padding:2rem 1rem 4rem;margin:auto}a{color:#92ddff}h1{line-height:1.1;font-size:clamp(2rem,5vw,3.2rem)}h1,h2{margin-bottom:.35em}fieldset{border:1px solid #506078;margin:1.3rem 0;padding:1rem}legend{font-weight:700;color:#a5eaff}label{display:block;margin-top:.7rem}input,textarea,button{font:inherit}input,textarea{display:block;width:100%;padding:.5rem;color:#0b1324;background:#fff;border-radius:.3rem;border:1px solid #8192a8}button{padding:.65rem 1rem;cursor:pointer}button:disabled{cursor:default}.guide{color:#c3d2e6}#export{display:inline-block;padding:.6rem;background:#164767}#export[hidden]{display:none}:focus-visible{outline:3px solid #fdba74;outline-offset:2px}</style>
+</head><body><main>
+<nav aria-label="Breadcrumb"><a href="/#modules">Operator Apprenticeship / Modules</a></nav>
+<h1>Which offer actually costs less?</h1>
+<p>Make an evidence-backed comparison of two public offers for the <strong>same item, quantity, currency and delivery destination</strong>. The deliverable is a portable JSON research record you can keep or revise. No enrollment or purchase is required.</p>
+<ol><li>Read both listings. Confirm condition, quantity and what is included.</li><li>Record the public listing URL, listed item price, all mandatory extra charges and date observed. Use USD. A free shipping offer is zero; an unknown charge is not zero. Stop and look it up if you do not know.</li><li>Explain at least one difference or limitation. Generate the record, download it, and check it against the listings. A record is not a credential or a purchase recommendation.</li></ol>
+<p class="guide">Entries are processed in this page, not submitted. Use public URLs without personal details or private query tokens. Download before leaving; reloading clears entries. Without JavaScript, <a href="./source-comparison-worksheet.md" download>download the plain-text worksheet</a> instead.</p>
+<form id="lab">
+<label>Item and quantity <input id="item" required maxlength="200" autocomplete="off"></label>
+<fieldset><legend>Offer 1</legend>
+<label>Public listing URL <input id="a-url" type="url" required maxlength="1800" autocomplete="off"></label>
+<label>Date you observed the offer <input id="a-day" type="date" required></label>
+<label>Item price, USD <input id="a-price" required inputmode="decimal" maxlength="12"></label>
+<label>Mandatory extra charges, USD (shipping, fees, applicable tax) <input id="a-extras" required inputmode="decimal" maxlength="12"></label></fieldset>
+<fieldset><legend>Offer 2</legend>
+<label>Public listing URL <input id="b-url" type="url" required maxlength="1800" autocomplete="off"></label>
+<label>Date you observed the offer <input id="b-day" type="date" required></label>
+<label>Item price, USD <input id="b-price" required inputmode="decimal" maxlength="12"></label>
+<label>Mandatory extra charges, USD (shipping, fees, applicable tax) <input id="b-extras" required inputmode="decimal" maxlength="12"></label></fieldset>
+<label>Basis and limitations: how do you know the offers are comparable? <textarea id="basis" required maxlength="2000" rows="3"></textarea></label>
+<p><button id="generate" type="submit" disabled>Generate comparison</button></p>
+</form>
+<p id="result" role="status" aria-live="polite"></p><a id="export" hidden download="source-comparison.json">Download your research record</a>
+</main><script type="module" src="./source-comparison-ui.mjs"></script></body></html>

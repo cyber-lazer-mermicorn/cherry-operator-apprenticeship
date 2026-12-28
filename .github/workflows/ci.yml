@@ -32,6 +32,9 @@ jobs:
     - name: Run tests
       run: pytest tests/ -v || true
     
+    - name: Check learner workflow and source comparison arithmetic
+      run: node --test tests/test_source_comparison.mjs
+
     - name: Generate proof receipt
       run: |
         python -c "

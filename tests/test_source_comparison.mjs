@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {compareOffers} from "../lessons/source-comparison.mjs";
+import {readFileSync} from "node:fs";
+const offer=(n,p,e)=>({url:"https://example.com/"+n,date:"2026-12-10",price:p,extras:e});
+const make=(a,b)=>compareOffers({item:"same quantity",basis:"same condition and delivery area",offers:[a,b]});
+test("complete cost outranks lower sticker price and preserves source inputs",()=>{const x=make(offer("a","0.10","0.20"),offer("b","0.29","0"));assert.deepEqual(x.offers.map(o=>o.total_cents),[30,29]);assert.equal(x.lower_total_offer,2);assert.equal(x.difference_cents,1);assert.equal(x.offers[0].observed_on,"2026-12-10");});
+test("ties produce no winner",()=>assert.equal(make(offer("a","5","0"),offer("b","4","1")).lower_total_offer,null));
+test("rejects unknown charges, invalid dates, duplicate sources, credential URLs",()=>{const a=offer("a","1","0"),b=offer("b","2","0");for(const patch of [{extras:""},{extras:"-1"},{price:"1.234"},{date:"2026-02-31"},{url:a.url+"#other"},{url:"https://user:pass@example.com"}]) assert.throws(()=>make(a,{...b,...patch}));});
+test("both primary learning actions lead to the lesson; fallback worksheet is served",()=>{const base=new URL("../",import.meta.url),read=p=>readFileSync(new URL(p,base),"utf8");const home=read("index.html"),lesson=read("lessons/source-comparison.html");for(const label of ["Start Learning","Start Free"]) assert.match(home,new RegExp('<a href="/lessons/source-comparison.html"[^>]*>'+label+'<'));assert.match(lesson,/source-comparison-worksheet.md/);assert.match(read("lessons/source-comparison-worksheet.md"),/Difference between totals/);});
